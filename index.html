@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💝 A Special Question for Nidhi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd4e8 50%, #ffb3d9 75%, #ff9ccd 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated hearts background */
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.15;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 182, 193, 0.5);
+        }
+
+        .question-container {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #d41872;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(212, 24, 114, 0.2);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #e91e63;
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            position: relative;
+            min-height: 200px;
+        }
+
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c23866 100%);
+            color: white;
+            transform: scale(1);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .yes-btn:active {
+            transform: scale(1.05);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #ffc1e0 0%, #ffb3d9 100%);
+            color: #c23866;
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(135deg, #ffd4e8 0%, #ffc1e0 100%);
+        }
+
+        .celebration {
+            display: none;
+            animation: celebrationEnter 0.6s ease-out;
+        }
+
+        @keyframes celebrationEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .celebration h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #d41872;
+            margin-bottom: 30px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .celebration img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+
+        .heart-emoji {
+            font-size: 4rem;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            animation: confettiFall 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background hearts -->
+    <div class="heart-bg" style="top: 10%; left: 10%;">💕</div>
+    <div class="heart-bg" style="top: 20%; right: 15%; animation-delay: 2s;">💖</div>
+    <div class="heart-bg" style="bottom: 15%; left: 20%; animation-delay: 4s;">💗</div>
+    <div class="heart-bg" style="bottom: 25%; right: 10%; animation-delay: 3s;">💝</div>
+    <div class="heart-bg" style="top: 50%; left: 5%; animation-delay: 1s;">💓</div>
+    <div class="heart-bg" style="top: 60%; right: 8%; animation-delay: 5s;">💞</div>
+
+    <div class="container">
+        <div class="question-container" id="questionContainer">
+            <h1>Nidhi,</h1>
+            <div class="heart-emoji">💖</div>
+            <p class="subtitle">Will you be my Valentine?</p>
+            
+            <div class="buttons-container" id="buttonsContainer">
+                <button class="yes-btn" id="yesBtn">Yes! 💕</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div class="celebration" id="celebration">
+            <h2>Yay! 🎉</h2>
+            <div class="heart-emoji">❤️</div>
+            <p style="font-size: 1.5rem; color: #d41872; margin: 20px 0;">I'm so happy! This is going to be amazing! 💝</p>
+            <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjJicno1Y2Fwajg5YXVlb3JjN3dmZWZ1YnNidzlmZzhnN3JvZmkzOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Pk9n41p2yA7CFGJg60/giphy.gif" alt="Happy excited cat">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionContainer = document.getElementById('questionContainer');
+        const celebration = document.getElementById('celebration');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+
+        // Make No button run away from cursor
+        let noBtnPos = { x: 0, y: 0 };
+        
+        function setInitialPosition() {
+            const container = buttonsContainer.getBoundingClientRect();
+            noBtnPos.x = 0;
+            noBtnPos.y = 0;
+            noBtn.style.left = '0px';
+            noBtn.style.top = '0px';
+        }
+
+        setInitialPosition();
+
+        noBtn.addEventListener('mousemove', (e) => {
+            const btn = noBtn.getBoundingClientRect();
+            const btnCenterX = btn.left + btn.width / 2;
+            const btnCenterY = btn.top + btn.height / 2;
+            
+            const distX = e.clientX - btnCenterX;
+            const distY = e.clientY - btnCenterY;
+            const distance = Math.sqrt(distX * distX + distY * distY);
+            
+            // If cursor is within 100px, move button away
+            if (distance < 100) {
+                const angle = Math.atan2(distY, distX);
+                const moveDistance = 100;
+                
+                noBtnPos.x -= Math.cos(angle) * moveDistance;
+                noBtnPos.y -= Math.sin(angle) * moveDistance;
+                
+                // Keep button within reasonable bounds
+                const maxMove = 150;
+                noBtnPos.x = Math.max(-maxMove, Math.min(maxMove, noBtnPos.x));
+                noBtnPos.y = Math.max(-maxMove, Math.min(maxMove, noBtnPos.y));
+                
+                noBtn.style.left = noBtnPos.x + 'px';
+                noBtn.style.top = noBtnPos.y + 'px';
+            }
+        });
+
+        // Handle clicking No button (if they somehow manage to click it)
+        noBtn.addEventListener('click', () => {
+            const container = buttonsContainer.getBoundingClientRect();
+            noBtnPos.x = Math.random() * 200 - 100;
+            noBtnPos.y = Math.random() * 200 - 100;
+            noBtn.style.left = noBtnPos.x + 'px';
+            noBtn.style.top = noBtnPos.y + 'px';
+        });
+
+        // Handle Yes button click
+        yesBtn.addEventListener('click', () => {
+            questionContainer.style.display = 'none';
+            celebration.style.display = 'block';
+            
+            // Create confetti
+            createConfetti();
+        });
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ffc1e0', '#c23866', '#ffb3d9', '#ff9ccd'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
